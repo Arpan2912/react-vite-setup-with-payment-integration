@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS Variables for Theming */
+:root {
+  /* Default theme (Viper) - will be overridden by ThemeContext */
+  --color-primary: #10b981;
+  --color-secondary: #f43f5e;
+  --color-accent: #fbbf24;
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-surfaceLight: #171717;
+  --color-text: #ffffff;
+  --color-textMuted: #94a3b8;
+  --color-textDim: #64748b;
+  --color-border: #1a1a1a;
+  --color-success: #10b981;
+  --color-error: #f43f5e;
+  --color-warning: #fbbf24;
+}
+
+:root {
+  --viper-emerald: #10b981;
+  --viper-rose: #f43f5e;
+  --viper-gold: #fbbf24;
+}
+
+body {
+  margin: 0;
+  background-color: #000;
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', monospace;
+  overflow-x: hidden;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Viper Neural Background */
+.neural-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #050505 0%, #000000 100%);
+  z-index: -1;
+}
+
+.grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black 40%, transparent 90%);
+  z-index: -1;
+}
+
+/* Card Glow Protocols */
+.viper-card {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.viper-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--viper-emerald);
+  box-shadow: 0 20px 50px -15px rgba(16, 185, 129, 0.3);
+}
+
+/* Text Glow Effects */
+.text-glow-emerald {
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.text-glow-rose {
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #171717;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--viper-emerald);
+}
